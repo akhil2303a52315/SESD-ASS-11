@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>Personal Expense Tracker</title>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Personal Expense Tracker</h1>
+        <p class="subtitle">Track your daily expenses and manage your budget</p>
+      </header>
+
+      <div class="summary-cards">
+        <div class="card">
+          <div class="card-label">Total Expenses</div>
+          <div class="card-value" id="total-expenses">$0.00</div>
+        </div>
+        <div class="card">
+          <div class="card-label">This Month</div>
+          <div class="card-value" id="month-expenses">$0.00</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Transactions</div>
+          <div class="card-value" id="transaction-count">0</div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="form-section">
+          <h2>Add New Expense</h2>
+          <form id="expense-form">
+            <div class="form-group">
+              <label for="description">Description</label>
+              <input
+                type="text"
+                id="description"
+                placeholder="e.g., Grocery shopping"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="amount">Amount ($)</label>
+                <input
+                  type="number"
+                  id="amount"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0.01"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                  <option value="">Select category</option>
+                  <option value="food">Food & Dining</option>
+                  <option value="transport">Transportation</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="bills">Bills & Utilities</option>
+                  <option value="health">Healthcare</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              Add Expense
+            </button>
+          </form>
+        </div>
+
+        <div class="transactions-section">
+          <div class="section-header">
+            <h2>Recent Transactions</h2>
+            <div class="filter-group">
+              <select id="filter-category">
+                <option value="all">All Categories</option>
+                <option value="food">Food & Dining</option>
+                <option value="transport">Transportation</option>
+                <option value="shopping">Shopping</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="bills">Bills & Utilities</option>
+                <option value="health">Healthcare</option>
+                <option value="other">Other</option>
+              </select>
+              <button class="btn btn-secondary" id="clear-all">Clear All</button>
+            </div>
+          </div>
+
+          <div id="transactions-list" class="transactions-list">
+            <div class="empty-state">
+              <p>No expenses yet. Add your first expense above!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-section">
+        <h2>Expenses by Category</h2>
+        <canvas id="expenses-chart"></canvas>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
